@@ -1,0 +1,11 @@
+{
+    "name": "Trading",
+    "alias": "trading",
+    "description": "Trading \u2014 a standalone forex & markets trading-platform child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Trading\\Providers\\TradingTemplateServiceProvider"
+    ],
+    "files": []
+}

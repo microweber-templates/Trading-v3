@@ -1,0 +1,330 @@
+/* =============================================================================
+   Trading template - identity styles. Everything is scoped under body.Trading
+   so the standalone page keeps its look without leaking into admin/editor chrome.
+   Palette + type come from design-styles/design-vars.css (orange #f4a261, Jost).
+   ========================================================================== */
+
+body.Trading {
+    margin: 0;
+    font-family: var(--mw-font-family-sans-serif, Jost, sans-serif);
+    font-size: var(--mw-body-font-size, 16px);
+    line-height: var(--mw-line-height, 1.5);
+    color: var(--mw-body-color, #212529);
+    background: var(--mw-background-color, #ffffff);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.Trading img { max-width: 100%; height: auto; }
+
+body.Trading h1,
+body.Trading h2,
+body.Trading h3,
+body.Trading h4 {
+    font-family: var(--mw-font-family-sans-serif, Jost, sans-serif);
+    color: var(--mw-heading-color, #212529);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 .5em;
+}
+
+body.Trading h1 { font-size: clamp(38px, 6vw, var(--mw-heading-one, 64px)); }
+body.Trading h2 { font-size: clamp(30px, 4.4vw, var(--mw-heading-two, 52px)); }
+body.Trading h3 { font-size: var(--mw-heading-four, 32px); }
+body.Trading p { color: var(--mw-paragraph-color, #4b5563); }
+
+body.Trading .td-wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+/* --- Buttons (pill, ported from legacy btn tokens) --------------------------- */
+body.Trading .td-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: var(--mw-btn-padding-block, 15px) var(--mw-btn-padding-inline, 24px);
+    border-radius: var(--mw-btn-border-radius, 33px);
+    border: var(--mw-btn-border-size, 2px) var(--mw-btn-border-style, solid) var(--mw-btn-border-color, #f4a261);
+    background: var(--mw-btn-background-color, #f4a261);
+    color: var(--mw-btn-text-color, #fff);
+    font-size: var(--mw-btn-font-size, 16px);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+body.Trading .td-btn:hover {
+    background: var(--mw-btn-background-hover-color, #e76f51);
+    border-color: var(--mw-btn-background-hover-color, #e76f51);
+    color: var(--mw-btn-text-hover-color, #fff);
+    transform: translateY(-1px);
+}
+body.Trading .td-btn.ghost {
+    background: var(--mw-btn-outline-background-color, transparent);
+    color: var(--mw-btn-outline-text-color, #f4a261);
+    border-color: var(--mw-btn-outline-border-color, #f4a261);
+}
+body.Trading .td-btn.ghost:hover {
+    background: var(--mw-btn-outline-background-hover-color, #f4a261);
+    color: var(--mw-btn-outline-text-hover-color, #fff);
+}
+
+body.Trading .td-kicker {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mw-primary-color, #f4a261);
+    margin-bottom: 10px;
+}
+body.Trading .td-lead { font-size: 18px; color: var(--mw-paragraph-color, #4b5563); }
+
+/* --- Header ------------------------------------------------------------------ */
+body.Trading .td-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid #eef0f3;
+}
+body.Trading .td-header .td-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 72px;
+}
+body.Trading .td-brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--mw-heading-color, #212529);
+    text-decoration: none;
+}
+body.Trading .td-brand span { color: var(--mw-primary-color, #f4a261); }
+body.Trading .td-nav { margin-left: auto; }
+body.Trading .td-nav .nav,
+body.Trading .td-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+body.Trading .td-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    color: var(--mw-header-link-color, #212529);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+}
+body.Trading .td-nav a:hover { color: var(--mw-header-link-hover-color, #f4a261); }
+body.Trading .td-header .td-btn { margin-left: 8px; }
+
+body.Trading .td-nav-toggle {
+    display: none;
+    margin-left: auto;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+body.Trading .td-nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #212529;
+}
+
+/* --- Hero -------------------------------------------------------------------- */
+body.Trading .td-hero {
+    position: relative;
+    padding: 96px 0;
+    background: linear-gradient(135deg, #fff7f0 0%, #ffffff 60%);
+    overflow: hidden;
+}
+body.Trading .td-hero h1 { margin-bottom: 18px; }
+body.Trading .td-hero .lede {
+    font-size: 19px;
+    color: var(--mw-paragraph-color, #4b5563);
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+body.Trading .td-hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+body.Trading .td-hero-media img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(231, 111, 81, .22);
+}
+
+/* live market ticker card */
+body.Trading .td-hero-card {
+    background: #ffffff;
+    border: 1px solid #f0e3d6;
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 24px 60px rgba(244, 162, 97, .18);
+    max-width: 420px;
+    margin-left: auto;
+}
+body.Trading .td-ticker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f4eee7;
+    font-weight: 600;
+}
+body.Trading .td-ticker:last-child { border-bottom: 0; }
+body.Trading .td-ticker .up { color: #1a9e5f; }
+body.Trading .td-ticker .down { color: #d1434b; }
+
+/* --- Stats strip ------------------------------------------------------------- */
+body.Trading .td-stats { background: #212529; color: #fff; padding: 40px 0; }
+body.Trading .td-stat { text-align: center; color: #fff; }
+body.Trading .td-stat b {
+    display: block;
+    font-size: 34px;
+    color: var(--mw-primary-color, #f4a261);
+    line-height: 1.1;
+}
+body.Trading .td-stat span { color: #c9ced6; font-size: 15px; }
+
+/* --- Generic sections -------------------------------------------------------- */
+body.Trading .td-section { padding: 84px 0; }
+body.Trading .td-section.alt { background: #fbf7f3; }
+body.Trading .td-section-head { max-width: 640px; margin: 0 auto 10px; text-align: center; }
+
+body.Trading .td-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #efe6dd;
+    border-radius: 16px;
+    padding: 30px 26px;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+body.Trading .td-card:hover {
+    box-shadow: 0 20px 44px rgba(33, 37, 41, .08);
+    transform: translateY(-3px);
+}
+body.Trading .td-card .ic {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #fff1e6;
+    color: var(--mw-primary-color, #f4a261);
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+/* --- Pricing / plans --------------------------------------------------------- */
+body.Trading .td-plan {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #efe6dd;
+    border-radius: 18px;
+    padding: 34px 28px;
+    text-align: center;
+}
+body.Trading .td-plan.featured {
+    border-color: var(--mw-primary-color, #f4a261);
+    box-shadow: 0 24px 50px rgba(244, 162, 97, .2);
+    transform: translateY(-6px);
+}
+body.Trading .td-plan .price { font-size: 44px; font-weight: 800; color: #212529; margin: 8px 0 18px; }
+body.Trading .td-plan .price small { font-size: 16px; font-weight: 500; color: #8a93a2; }
+body.Trading .td-plan ul { list-style: none; margin: 0 0 22px; padding: 0; }
+body.Trading .td-plan ul li { padding: 8px 0; border-top: 1px solid #f2ece5; color: #4b5563; }
+
+/* --- Testimonials ------------------------------------------------------------ */
+body.Trading .td-quote {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #efe6dd;
+    border-radius: 16px;
+    padding: 28px 26px;
+}
+body.Trading .td-quote p { font-size: 17px; color: #39414c; }
+body.Trading .td-quote .who { font-weight: 700; color: #212529; margin-top: 14px; }
+body.Trading .td-quote .who span { display: block; font-weight: 500; color: #8a93a2; font-size: 14px; }
+
+/* --- CTA band ---------------------------------------------------------------- */
+body.Trading .td-cta {
+    background: linear-gradient(120deg, #f4a261 0%, #e76f51 100%);
+    border-radius: 22px;
+    padding: 56px 32px;
+    text-align: center;
+    color: #fff;
+}
+body.Trading .td-cta h2 { color: #fff; }
+body.Trading .td-cta p { color: rgba(255, 255, 255, .92); margin-bottom: 24px; }
+body.Trading .td-cta .td-btn {
+    background: #fff;
+    color: #e76f51;
+    border-color: #fff;
+}
+body.Trading .td-cta .td-btn:hover { background: #212529; color: #fff; border-color: #212529; }
+
+/* --- Footer ------------------------------------------------------------------ */
+body.Trading .td-footer {
+    background: var(--mw-footer-background-color, #1b1f24);
+    color: var(--mw-footer-text-color, #c9ced6);
+    padding: 64px 0 28px;
+}
+body.Trading .td-footer .td-brand { color: #fff; }
+body.Trading .td-footer h4 { color: #fff; font-size: 16px; margin-bottom: 14px; }
+body.Trading .td-footer a {
+    display: block;
+    color: var(--mw-footer-link-color, #c9ced6);
+    text-decoration: none;
+    padding: 6px 0;
+}
+body.Trading .td-footer a:hover { color: var(--mw-footer-hover-link-color, #f4a261); }
+body.Trading .td-footer .socials { display: flex; gap: 10px; margin-top: 16px; }
+body.Trading .td-footer .copy {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    margin-top: 40px;
+    padding-top: 20px;
+    color: #8a93a2;
+    font-size: 14px;
+}
+
+/* --- Responsive -------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    body.Trading .td-nav-toggle { display: inline-flex; }
+    body.Trading .td-header .td-btn { display: none; }
+    body.Trading .td-nav {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 72px;
+        margin: 0;
+        background: #fff;
+        border-bottom: 1px solid #eef0f3;
+        padding: 10px 20px;
+        display: none;
+    }
+    body.Trading .td-header.is-open .td-nav { display: block; }
+    body.Trading .td-nav .nav,
+    body.Trading .td-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    body.Trading .td-hero { padding: 64px 0; }
+    body.Trading .td-hero-card { margin: 28px auto 0; }
+    body.Trading .td-section { padding: 60px 0; }
+}
