@@ -17,7 +17,7 @@ description: Home
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Trading</title>
+    {!! meta_tags_head() !!}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap">
@@ -35,7 +35,7 @@ description: Home
                 <span></span><span></span><span></span>
             </button>
             <div class="td-nav" id="td-nav">
-                <module type="menu" name="Trading header menu" template="bootstrap"/>
+                <module type="menu" name="Trading header menu" template="navbar"/>
             </div>
             <a class="td-btn" href="{{ site_url() }}contact">Open Account</a>
         </div>
